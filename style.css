@@ -1,0 +1,291 @@
+:root {
+    --red: #ff334f;
+    --bg: #07090e;
+    --panel: #11151d;
+    --line: #39303a;
+    --text: #e8edf5;
+    --muted: #8994a7;
+    --green: #5af0ad;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Consolas, Monaco, monospace;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(transparent 0px,
+            transparent 3px,
+            #ff334f06 4px);
+    z-index: 5;
+}
+
+.shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px 23px;
+    border-bottom: 1px solid var(--line);
+    background: #0d1018;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-shadow: 0 0 20px #ff334f65;
+}
+
+.small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.status {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 14px;
+    padding: 15px;
+    min-height: 0;
+}
+
+.terminal {
+    display: flex;
+    flex-direction: column;
+    background: #080c12;
+    border: 1px solid #642636;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 460px;
+    box-shadow: 0 0 30px #ff334f10;
+}
+
+.bar {
+    background: #171923;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    color: var(--red);
+    font-size: 12px;
+}
+
+.dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff334f;
+}
+
+.dot:nth-child(2) {
+    background: #ffc857;
+}
+
+.dot:nth-child(3) {
+    background: #5af0ad;
+}
+
+#output {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    max-height: 65vh;
+    min-height: 320px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.line {
+    margin: 0 0 4px;
+}
+
+.accent {
+    color: var(--red);
+}
+
+.success {
+    color: var(--green);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid var(--line);
+    color: var(--red);
+}
+
+#command {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 16px;
+}
+
+.card h3 {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 0 0 15px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin: 12px 0 6px;
+}
+
+.track {
+    background: #2a303b;
+    height: 5px;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: var(--red);
+    transition: width 0.5s;
+}
+
+.info {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.info strong {
+    color: var(--green);
+}
+
+.taskbar {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+    background: #10141d;
+    overflow-x: auto;
+}
+
+button {
+    border: 1px solid #63283a;
+    background: #211721;
+    color: #ff8293;
+    padding: 11px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+button:hover,
+button:focus-visible {
+    background: #63283a;
+    color: white;
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.clock {
+    color: white;
+    font-size: 12px;
+}
+
+@media (max-width: 750px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    #output {
+        max-height: 55vh;
+    }
+}
+
+@media (max-width: 420px) {
+    .side {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    .main {
+        padding: 8px;
+    }
+
+    #output {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIMSON OS | Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="shell">
+        <header>
+            <div>
+                <div class="brand">◈ CRIMSON OS</div>
+                <div class="small">CYBER OPERATIONS INTERFACE // VERSION 1.0</div>
+            </div>
+            <div>
+                <div class="status">● SYSTEM ONLINE</div>
+                <div class="clock" id="clock">--:--:--</div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="terminal" aria-label="Terminal">
+                <div class="bar">
+                    <span>TERMINAL // crimson@local</span>
+                    <div class="dots" aria-hidden="true">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+
+                <div id="output" role="log" aria-live="polite"></div>
+
+                <form class="prompt" id="terminalForm">
+                    <label for="command">root@crimson:~$</label>
+                    <input id="command" autocomplete="off" spellcheck="false" placeholder="Enter command...">
+                </form>
+            </section>
+
+            <aside class="side">
+                <div class="card">
+                    <h3>◈ SYSTEM MONITOR</h3>
+
+                    <div class="metric">
+                        <span>CPU (DEMO)</span>
+                        <span id="cpuText">0%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" id="cpuBar"></div>
+                    </div>
+
+                    <div class="metric">
+                        <span>MEMORY (DEMO)</span>
+                        <span id="ramText">0%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" id="ramBar"></div>
+                    </div>
+
+                    <div class="metric">
+                        <span>NETWORK (DEMO)</span>
+                        <span id="netText">0%</span>
+                    </div>
+                    <div class="track">
+                        <div class="fill" id="netBar"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>◈ CORE STATUS</h3>
+                    <div class="info">
+                        TERMINAL: <strong>ACTIVE</strong><br>
+                        ENGINE: <strong>READY</strong><br>
+                        SECURITY: <strong>SIMULATION</strong><br>
+                        CONNECTION: <strong>LOCAL</strong><br>
+                        MODULES: <strong>LOADED</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>◈ QUICK GUIDE</h3>
+                    <div class="info">
+                        Type <strong>help</strong> for commands.<br>
+                        Use ↑ and ↓ for history.<br>
+                        All scanners are simulations.<br>
+                        No real network access.
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <nav class="taskbar" aria-label="Terminal tools">
+            <button type="button" data-cmd="help">⌘ COMMANDS</button>
+            <button type="button" data-cmd="scan">◉ SCANNER</button>
+            <button type="button" data-cmd="status">▣ SYSTEM</button>
+            <button type="button" data-cmd="files">▤ FILES</button>
+            <button type="button" data-cmd="matrix">▥ MATRIX</button>
+            <button type="button" data-cmd="password">⚿ PASSWORD</button>
+            <button type="button" data-cmd="about">◈ ABOUT</button>
+            <button type="button" data-cmd="clear">✕ CLEAR</button>
+        </nav>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070a">
+  <title>CRIMSON OS // Local Simulation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/games.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <section id="boot" class="boot-screen" aria-label="System startup">
+      <div class="boot-mark" aria-hidden="true">C<span>/</span>OS</div>
+      <p class="eyebrow">LOCAL SYSTEMS INTERFACE // BUILD 1.0</p>
+      <div class="boot-progress" role="progressbar" aria-label="Startup progress" aria-valuemin="0" aria-valuemax="100">
+        <div id="bootFill"></div>
+      </div>
+      <strong id="bootPercent">00%</strong>
+      <p id="bootMessage" class="boot-message">INITIALISING CRIMSON CORE...</p>
+    </section>
+
+    <section id="login" class="login-screen hidden" aria-labelledby="loginTitle">
+      <div class="login-mark" aria-hidden="true">◈</div>
+      <p class="eyebrow">OPERATOR IDENTIFICATION // LOCAL DEMONSTRATION</p>
+      <h1 id="loginTitle">CRIMSON OS</h1>
+      <form id="loginForm" class="login-form">
+        <label for="operatorName">Operator name</label>
+        <input id="operatorName" maxlength="30" autocomplete="nickname" placeholder="Enter a callsign" required>
+        <button class="button button-primary" type="submit">INITIALISE SESSION <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="fineprint">SIMULATED SYSTEM // NO EXTERNAL NETWORK ACCESS</p>
+    </section>
+
+    <div id="system" class="system-shell hidden">
+      <header class="topbar">
+        <a class="brand" href="#dashboard" data-nav="dashboard" aria-label="CRIMSON OS dashboard">
+          <span class="brand-glyph" aria-hidden="true">◈</span>
+          <span>CRIMSON <b>OS</b><small>FIELD INTERFACE / 01</small></span>
+        </a>
+        <div class="topbar-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>SYSTEM ONLINE</span>
+          <time id="clock">--:--:--</time>
+        </div>
+        <button class="omega-signal" type="button" data-nav="arcade" aria-label="Tune the faint Omega signal" title="Unstable signal">
+          <span>Ω</span><small>SIG</small>
+        </button>
+      </header>
+
+      <nav class="primary-nav" aria-label="Application pages">
+        <button type="button" data-nav="dashboard" class="nav-link is-active">OVERVIEW <span>01</span></button>
+        <button type="button" data-nav="terminal" class="nav-link">TERMINAL <span>02</span></button>
+        <button type="button" data-nav="monitor" class="nav-link">SYSTEM MONITOR <span>03</span></button>
+        <button type="button" data-nav="network" class="nav-link">NETWORK CENTRE <span>04</span></button>
+        <button type="button" data-nav="files" class="nav-link">FILE EXPLORER <span>05</span></button>
+        <button type="button" data-nav="settings" class="nav-link">SETTINGS <span>06</span></button>
+        <span class="nav-session" id="sessionName">OPERATOR / LOCAL</span>
+      </nav>
+
+      <main id="pageHost" class="page-host">
+        <section class="page is-current" data-page="dashboard" aria-labelledby="dashboardTitle">
+          <div class="dashboard-grid">
+            <section class="hero-panel panel">
+              <div class="hero-copy">
+                <p class="eyebrow">CRIMSON SYSTEMS // SECURE LOCAL ENVIRONMENT</p>
+                <h1 id="dashboardTitle">A QUIETER KIND<br>OF <span>POWER.</span></h1>
+                <p class="hero-description">A simulated operations interface for exploring systems, signals and the architecture beneath the surface.</p>
+                <div class="hero-meta">
+                  <span><i class="live-dot" aria-hidden="true"></i> CORE STABLE</span>
+                  <span>SESSION <b id="sessionUptime">00:00:00</b></span>
+                  <span>MODE <b>SIMULATION</b></span>
+                </div>
+                <div class="hero-actions">
+                  <button class="button button-primary" type="button" data-nav="terminal">OPEN TERMINAL <span aria-hidden="true">↗</span></button>
+                  <button class="button button-quiet" type="button" data-nav="monitor">SYSTEM READOUT <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <div class="core-art" aria-hidden="true">
+                <div class="core-grid"></div>
+                <div class="core-orbit orbit-one"></div>
+                <div class="core-orbit orbit-two"></div>
+                <div class="core-orbit orbit-three"></div>
+                <div class="core-center"><span>CR</span></div>
+                <span class="art-label label-a">SIGNAL / 7F-02</span>
+                <span class="art-label label-b">CORE TEMP <b>SIM 34°</b></span>
+                <span class="art-crosshair">+</span>
+              </div>
+              <div class="hero-index"><span>FIG. 01</span><span>CRIMSON CORE / ACTIVE</span><span>LAT 00° 00' 00"</span></div>
+            </section>
+
+            <aside class="dashboard-stack">
+              <section class="panel compact-panel">
+                <div class="panel-heading"><span>01 / SYSTEM MONITOR</span><button class="text-link" type="button" data-nav="monitor">DETAILS ↗</button></div>
+                <div class="mini-metric"><span>PROCESSING</span><b class="cpu-value">SIM 21%</b></div>
+                <div class="meter"><i class="cpu-fill"></i></div>
+                <div class="mini-metric"><span>MEMORY</span><b class="ram-value">SIM 34%</b></div>
+                <div class="meter"><i class="ram-fill"></i></div>
+                <div class="mini-metric"><span>LINK ACTIVITY</span><b class="net-value">SIM 12%</b></div>
+                <div class="meter"><i class="net-fill"></i></div>
+              </section>
+
+              <section class="panel compact-panel network-card">
+                <div class="panel-heading"><span>02 / SIGNAL ROUTING</span><button class="text-link" type="button" data-nav="network">OPEN ↗</button></div>
+                <div class="local-link"><i class="live-dot"></i><span>LOCAL BUS</span><b>SIMULATED</b></div>
+                <p class="network-brief">NO EXTERNAL ROUTES<br>ALL TRAFFIC IS FICTIONAL</p>
+              </section>
+
+              <section class="panel classified-card">
+                <div class="panel-heading"><span>03 / ACCESS STATE</span><span class="classified-tag">LOCAL</span></div>
+                <p class="classified-code">SUBSYSTEM <span>····</span></p>
+                <div class="classified-foot"><span>AUTH <b id="omegaState">LOCKED</b></span><span class="omega-hint" aria-label="Omega signal">Ω / DORMANT</span></div>
+              </section>
+            </aside>
+          </div>
+
+          <section class="dashboard-lower">
+            <div class="panel overview-card">
+              <div class="panel-heading"><span>FIELD NOTES / SYSTEM OVERVIEW</span><span>INDEX 0001—04</span></div>
+              <p>Every subsystem in this environment is fictional and runs locally in your browser. Inspect the terminal, follow a simulated signal, or explore the virtual filesystem.</p>
+              <div class="overview-links">
+                <button type="button" data-nav="network">NETWORK CENTRE <span>→</span></button>
+                <button type="button" data-nav="files">VIRTUAL FILES <span>→</span></button>
+                <button type="button" data-command="help">COMMAND INDEX <span>→</span></button>
+              </div>
+            </div>
+            <div class="panel reminder-card">
+              <span class="eyebrow">LOCAL OPERATIONS / 03</span>
+              <strong>SIMULATION<br>ISOLATED.</strong>
+              <span class="reminder-mark">C—OS <i>Ω</i></span>
+            </div>
+          </section>
+
+          <div class="ticker" aria-label="Simulated system feed">
+            <span class="ticker-label">LIVE FEED / SIM</span>
+            <div class="ticker-track"><span>CORE HANDSHAKE STABLE</span><span>LOCAL BUS 04 / READY</span><span>NO EXTERNAL ROUTES</span><span>CRIMSON SYSTEMS / 01</span><span>CORE HANDSHAKE STABLE</span><span>LOCAL BUS 04 / READY</span></div>
+          </div>
+        </section>
+
+        <section class="page" data-page="monitor" aria-labelledby="monitorTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">TELEMETRY / ALL VALUES SIMULATED</p><h1 id="monitorTitle">SYSTEM MONITOR</h1></div><span class="page-index">SYS / 03</span></div>
+          <div class="monitor-grid">
+            <section class="panel monitor-card"><span class="eyebrow">PROCESSOR LOAD</span><strong class="metric-large cpu-value">SIM 21%</strong><div class="meter meter-large"><i class="cpu-fill"></i></div><p>Virtual scheduler activity / no hardware access.</p></section>
+            <section class="panel monitor-card"><span class="eyebrow">MEMORY ALLOCATION</span><strong class="metric-large ram-value">SIM 34%</strong><div class="meter meter-large"><i class="ram-fill"></i></div><p>Simulated process memory / local display only.</p></section>
+            <section class="panel monitor-card"><span class="eyebrow">NETWORK ACTIVITY</span><strong class="metric-large net-value">SIM 12%</strong><div class="meter meter-large"><i class="net-fill"></i></div><p>Fictional node traffic / zero packets sent.</p></section>
+            <section class="panel monitor-readout"><div class="panel-heading"><span>CORE DIAGNOSTICS</span><span>STATUS / NOMINAL</span></div><ul><li><span>VIRTUAL FILE SYSTEM</span><b>READY</b></li><li><span>TERMINAL ENGINE</span><b>ACTIVE</b></li><li><span>NETWORK ADAPTER</span><b>SIMULATED</b></li><li><span>OMEGA SUBSYSTEM</span><b id="omegaMonitorState">LOCKED</b></li><li><span>UPTIME</span><b id="monitorUptime">00:00:00</b></li></ul></section>
+          </div>
+        </section>
+
+        <section class="page" data-page="network" aria-labelledby="networkTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">ROUTE MAP / FICTIONAL TOPOLOGY</p><h1 id="networkTitle">NETWORK CENTRE</h1></div><span class="page-index">NET / 04</span></div>
+          <section class="panel network-map">
+            <div class="network-map-head"><div><span class="eyebrow">LOCAL SIMULATION // NO EXTERNAL CONNECTION</span><h2>GLOBAL NODE ARRAY</h2></div><button id="networkScan" class="button button-primary" type="button">RUN SIMULATED SCAN <span>↗</span></button></div>
+            <div class="network-layout">
+              <div class="network-visual" role="group" aria-label="Interactive orbital visualization of four fictional network nodes">
+                <i class="network-orbit-path network-orbit-path-outer" aria-hidden="true"></i>
+                <i class="network-orbit-path network-orbit-path-inner" aria-hidden="true"></i>
+                <i class="network-sweep" aria-hidden="true"></i>
+                <div class="network-lines" aria-hidden="true"><i><span></span></i><i><span></span></i><i><span></span></i><i><span></span></i></div>
+                <div class="network-orbit network-orbit-one">
+                  <button class="network-node" type="button" data-network-node="one" aria-label="Select NODE 01, online, 12 milliseconds" aria-pressed="false">
+                    <i aria-hidden="true"></i><b>NODE 01</b><span>ONLINE / 12ms</span>
+                  </button>
+                </div>
+                <div class="network-orbit network-orbit-two">
+                  <button class="network-node" type="button" data-network-node="two" aria-label="Select NODE 02, online, 18 milliseconds" aria-pressed="false">
+                    <i aria-hidden="true"></i><b>NODE 02</b><span>ONLINE / 18ms</span>
+                  </button>
+                </div>
+                <div class="network-orbit network-orbit-three">
+                  <button class="network-node" type="button" data-network-node="three" aria-label="Select NODE 03, online, 09 milliseconds" aria-pressed="false">
+                    <i aria-hidden="true"></i><b>NODE 03</b><span>ONLINE / 09ms</span>
+                  </button>
+                </div>
+                <div class="network-orbit network-orbit-four">
+                  <button class="network-node" type="button" data-network-node="four" aria-label="Select NODE 04, online, 24 milliseconds" aria-pressed="false">
+                    <i aria-hidden="true"></i><b>NODE 04</b><span>ONLINE / 24ms</span>
+                  </button>
+                </div>
+                <div class="network-hub" aria-label="CR local gateway"><span>CR</span><small>LOCAL<br>GATEWAY</small></div>
+              </div>
+              <aside class="network-node-info" aria-live="polite" aria-label="Selected node information">
+                <span class="eyebrow">NODE TELEMETRY / LOCAL</span>
+                <h3 id="networkNodeName">SELECT A NODE</h3>
+                <p id="networkNodeDescription">Choose an orbiting node to inspect its fictional connection details.</p>
+                <dl>
+                  <div><dt>LINK STATE</dt><dd id="networkNodeStatus">STANDBY</dd></div>
+                  <div><dt>LATENCY</dt><dd id="networkNodeLatency">—</dd></div>
+                  <div><dt>ROUTE</dt><dd id="networkNodeRoute">—</dd></div>
+                  <div><dt>ORBIT</dt><dd id="networkNodeOrbit">ALL NODES ACTIVE</dd></div>
+                </dl>
+                <button id="networkOrbitToggle" class="button button-quiet" type="button" disabled>RESUME ORBIT</button>
+                <p class="network-info-note">Local simulation only / no external connection.</p>
+              </aside>
+            </div>
+            <div id="networkLog" class="network-log" role="status">Awaiting operator request. Scan results are generated locally for demonstration.</div>
+          </section>
+          <div class="network-foot"><span>ROUTING TABLE / 04 NODES</span><span>ADDRESS SPACE RESERVED FOR DOCUMENTATION</span><span>MODE: SIMULATED</span></div>
+        </section>
+
+        <section class="page" data-page="files" aria-labelledby="filesTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">VFS / BROWSER-LOCAL DEMONSTRATION</p><h1 id="filesTitle">FILE EXPLORER</h1></div><span class="page-index">FS / 05</span></div>
+          <div class="file-layout">
+            <section class="panel file-browser">
+              <div class="panel-heading"><span>VIRTUAL DIRECTORY</span><span id="filePath">/home/operator</span></div>
+              <div class="file-toolbar"><button id="fileUp" type="button" class="button button-quiet">↑ PARENT</button><label for="fileSearch">FILTER</label><input id="fileSearch" type="search" placeholder="Find a virtual file"></div>
+              <div id="fileList" class="file-list" role="list"></div>
+            </section>
+            <section class="panel file-preview"><div class="panel-heading"><span>FILE PREVIEW</span><span id="fileType">NO FILE SELECTED</span></div><h2 id="fileName">Select a file</h2><pre id="fileContent">Choose a file from the virtual directory to inspect its contents.</pre></section>
+          </div>
+        </section>
+
+        <section class="page" data-page="arcade" aria-labelledby="arcadeTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CLASSIFIED SIGNAL // LOCAL ARCADE</p><h1 id="arcadeTitle">Ω / OMEGA ARCADE</h1></div><span class="page-index">SUBSYS / 777</span></div>
+          <section id="arcadeLobby" class="panel arcade-lobby">
+            <div class="arcade-intro"><div><span class="eyebrow">THREE GAMES // ONE LOCAL SESSION</span><h2>CHOOSE YOUR<br><span>VECTOR.</span></h2></div><p>Scores stay in this browser. No network or account required.</p></div>
+            <div class="game-cards">
+              <article class="game-card"><span class="game-number">01 / REFLEX</span><div class="game-icon snake-icon" aria-hidden="true">▦</div><h3>SNAKE</h3><p>Read the grid. Grow carefully. Avoid the edge.</p><button type="button" data-game="snake" class="button button-quiet">INITIALISE GAME <span>↗</span></button><b class="game-best">BEST <span data-best="snake">0</span></b></article>
+              <article class="game-card"><span class="game-number">02 / MOMENTUM</span><div class="game-icon pong-icon" aria-hidden="true">╱ ● ╲</div><h3>PONG</h3><p>Hold your line against the adaptive signal.</p><button type="button" data-game="pong" class="button button-quiet">INITIALISE GAME <span>↗</span></button><b class="game-best">BEST <span data-best="pong">0</span></b></article>
+              <article class="game-card"><span class="game-number">03 / LOGIC</span><div class="game-icon tiles-icon" aria-hidden="true"><i>2</i><i>4</i><i>8</i><i>Ω</i></div><h3>2048</h3><p>Combine the sequence. Keep the board alive.</p><button type="button" data-game="2048" class="button button-quiet">INITIALISE GAME <span>↗</span></button><b class="game-best">BEST <span data-best="2048">0</span></b></article>
+            </div>
+            <div class="arcade-footer"><span>INPUT / ARROW KEYS OR WASD</span><span>PAUSE / RESTART AVAILABLE IN-GAME</span><button type="button" data-page-link="terminal" class="text-link">RETURN TO TERMINAL ↗</button></div>
+          </section>
+          <section id="gameScreen" class="panel game-screen hidden">
+            <div class="game-toolbar"><div><span class="eyebrow">OMEGA ARCADE / SESSION</span><h2 id="gameTitle">GAME</h2></div><div class="game-score" id="gameStatus" aria-live="polite"></div><button id="gamePause" type="button" class="button button-quiet">PAUSE</button><button id="gameRestart" type="button" class="button button-quiet">RESTART</button><button id="gameBack" type="button" class="button button-quiet">ARCADE</button></div>
+            <div id="gameArea" class="game-area"></div>
+            <div class="game-controls"><div class="dpad"><button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div><p>ARROW KEYS / WASD<br>TOUCH CONTROLS AVAILABLE</p></div>
+          </section>
+        </section>
+
+        <section class="page" data-page="settings" aria-labelledby="settingsTitle" hidden>
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES / LOCAL STORAGE</p><h1 id="settingsTitle">SETTINGS</h1></div><span class="page-index">CFG / 06</span></div>
+          <div class="settings-grid">
+            <section class="panel settings-card"><span class="eyebrow">INTERFACE</span><h2>Motion profile</h2><p>Keep interface effects subtle and respect your device's reduced-motion preference.</p><label class="setting-row"><span>REDUCED MOTION</span><input id="reducedMotion" type="checkbox"><i></i></label></section>
+            <section class="panel settings-card"><span class="eyebrow">CLASSIFIED SUBSYSTEM</span><h2>Omega access</h2><p id="settingsOmegaState">The Omega command layer is currently locked.</p><button id="resetOmega" type="button" class="button button-quiet">LOCK OMEGA / RESET ACCESS</button></section>
+            <section class="panel settings-card"><span class="eyebrow">LOCAL DATA</span><h2>Browser storage</h2><p>Operator name, virtual files, access state and game records are stored only in this browser.</p><button id="clearScores" type="button" class="button button-quiet">RESET HIGH SCORES</button><span id="settingsNotice" class="settings-notice" role="status"></span></section>
+          </div>
+        </section>
+      </main>
+
+      <section id="terminalWindow" class="terminal-window" aria-label="CRIMSON OS terminal">
+        <div class="terminal-titlebar">
+          <div class="terminal-title"><span class="terminal-window-mark">◈</span><span>FIELD TERMINAL <small>OPERATOR@CRIMSON:~</small></span></div>
+          <div class="terminal-window-controls">
+            <span class="terminal-state">LOCAL / TTY</span>
+            <button id="minimiseTerminal" type="button" aria-label="Minimise terminal" aria-expanded="true" title="Minimise terminal"><span aria-hidden="true">−</span></button>
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="terminal-content">
+          <div id="terminalOutput" class="terminal-output" role="log" aria-live="polite" aria-relevant="additions text"></div>
+          <aside class="terminal-aside">
+            <div class="terminal-aside-heading">QUICK COMMANDS <span>LOCAL</span></div>
+            <div class="command-chips">
+              <button data-command="help">help</button><button data-command="status">status</button>
+              <button data-command="scan">scan</button><button data-command="files">files</button>
+              <button data-command="matrix">matrix</button><button data-command="password">password</button>
+            </div>
+            <p>↑ / ↓ history&nbsp; · &nbsp;Tab autocomplete</p>
+          </aside>
+        </div>
+        <form id="commandForm" class="command-form">
+          <label id="commandPrompt" for="commandInput">operator@crimson:~$</label>
+          <input id="commandInput" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="Type help to begin">
+          <button type="submit" class="run-button">EXECUTE <span>↵</span></button>
+        </form>
+      </section>
+
+      <footer class="system-footer">
+        <span>CRIMSON OS // SIMULATION ONLY</span><span>OPERATOR <b id="footerOperator">LOCAL</b></span><span>Ω / <b id="footerOmega">LOCKED</b></span>
+      </footer>
+    </div>
+
+    <div id="accessOverlay" class="access-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="accessTitle" aria-hidden="true">
+      <div class="access-card">
+        <div class="access-emblem" aria-hidden="true">Ω</div>
+        <p class="eyebrow">CLASSIFIED AUTHORIZATION / LOCAL SIMULATION</p>
+        <h2 id="accessTitle">SIGNAL DETECTED</h2>
+        <p id="accessStatus" class="access-status" aria-live="polite">VERIFYING LOCAL CREDENTIAL...</p>
+        <div class="access-progress"><i id="accessProgress"></i></div>
+        <div id="secretCommands" class="secret-commands hidden"></div>
+        <button id="accessClose" class="button button-quiet hidden" type="button">CLOSE ACCESS PANEL</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
